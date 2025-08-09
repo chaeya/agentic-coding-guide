@@ -1,5 +1,7 @@
 # Dual-Provider Agentic Coding Guide
 
+*English | [한국어](README.ko.md)*
+
 ## Overview
 A comprehensive guide for implementing collaborative AI-driven development using Claude Code and Gemini AI as complementary agents in software development workflows.
 
