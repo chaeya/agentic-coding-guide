@@ -1,0 +1,112 @@
+{
+  "servers": {
+    "github": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "includeTools": [
+        "create-issue",
+        "list-issues",
+        "get-issue", 
+        "update-issue",
+        "list-repositories",
+        "get-repository",
+        "create-pull-request",
+        "list-pull-requests",
+        "get-pull-request",
+        "get-file-contents",
+        "search-repositories"
+      ],
+      "description": "GitHub integration for Node.js project management"
+    },
+    "npm": {
+      "command": "node",
+      "args": ["@modelcontextprotocol/server-npm"],
+      "includeTools": [
+        "search-packages",
+        "get-package-info",
+        "list-dependencies",
+        "check-vulnerabilities",
+        "suggest-updates"
+      ],
+      "description": "NPM package management and security analysis"
+    },
+    "sentry": {
+      "httpUrl": "https://mcp.sentry.io", 
+      "auth": {
+        "type": "oauth2",
+        "authorizationUrl": "https://sentry.io/oauth/authorize/",
+        "tokenUrl": "https://sentry.io/oauth/token/",
+        "clientId": "${SENTRY_CLIENT_ID}"
+      },
+      "includeTools": [
+        "list-errors",
+        "get-error-details",
+        "list-performance-issues",
+        "create-release",
+        "list-releases"
+      ],
+      "description": "Error monitoring and performance tracking for Node.js apps"
+    },
+    "linear": {
+      "httpUrl": "https://mcp.linear.app",
+      "auth": {
+        "type": "oauth2", 
+        "authorizationUrl": "https://linear.app/oauth/authorize",
+        "tokenUrl": "https://linear.app/oauth/token",
+        "clientId": "${LINEAR_CLIENT_ID}"
+      },
+      "includeTools": [
+        "create-issue",
+        "list-issues",
+        "update-issue",
+        "list-projects",
+        "get-project",
+        "list-teams"
+      ],
+      "description": "Linear project management and issue tracking"
+    },
+    "slack": {
+      "httpUrl": "https://mcp.slack.com",
+      "auth": {
+        "type": "oauth2",
+        "authorizationUrl": "https://slack.com/oauth/v2/authorize", 
+        "tokenUrl": "https://slack.com/api/oauth.v2.access",
+        "clientId": "${SLACK_CLIENT_ID}"
+      },
+      "includeTools": [
+        "send-message",
+        "list-channels",
+        "get-channel-history",
+        "upload-file",
+        "set-status"
+      ],
+      "description": "Slack team communication integration"
+    },
+    "puppeteer": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-puppeteer"],
+      "includeTools": [
+        "screenshot",
+        "scrape-text",
+        "click-element", 
+        "fill-form",
+        "navigate-to-url"
+      ],
+      "description": "Web automation and testing with Puppeteer"
+    },
+    "bundle-analyzer": {
+      "command": "node",
+      "args": ["scripts/mcp-bundle-analyzer.js"],
+      "includeTools": [
+        "analyze-bundle", 
+        "find-duplicates",
+        "suggest-optimizations",
+        "generate-report"
+      ],
+      "description": "Webpack/Rollup bundle analysis and optimization"
+    }
+  }
+}

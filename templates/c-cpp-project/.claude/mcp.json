@@ -1,0 +1,77 @@
+{
+  "servers": {
+    "github": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "includeTools": [
+        "create-issue",
+        "list-issues", 
+        "get-issue",
+        "update-issue",
+        "list-repositories",
+        "get-repository",
+        "create-pull-request",
+        "list-pull-requests",
+        "get-pull-request"
+      ],
+      "description": "GitHub integration for issue tracking and repository management"
+    },
+    "sentry": {
+      "httpUrl": "https://mcp.sentry.io",
+      "auth": {
+        "type": "oauth2",
+        "authorizationUrl": "https://sentry.io/oauth/authorize/",
+        "tokenUrl": "https://sentry.io/oauth/token/",
+        "clientId": "${SENTRY_CLIENT_ID}"
+      },
+      "includeTools": [
+        "list-errors",
+        "get-error-details",
+        "list-releases",
+        "create-release"
+      ],
+      "description": "Error monitoring and debugging for C/C++ applications"
+    },
+    "postgres": {
+      "command": "uvx",
+      "args": ["mcp-server-postgres"],
+      "env": {
+        "POSTGRES_CONNECTION_STRING": "${DATABASE_URL}"
+      },
+      "includeTools": [
+        "query",
+        "describe-table",
+        "list-tables",
+        "get-schema"
+      ],
+      "description": "PostgreSQL database integration"
+    },
+    "valgrind": {
+      "command": "python",
+      "args": ["scripts/mcp-valgrind-server.py"],
+      "env": {
+        "VALGRIND_OPTIONS": "--leak-check=full --show-leak-kinds=all"
+      },
+      "includeTools": [
+        "run-memcheck",
+        "analyze-leaks",
+        "performance-analysis"
+      ],
+      "description": "Valgrind memory analysis integration"
+    },
+    "cmake": {
+      "command": "node",
+      "args": ["scripts/mcp-cmake-server.js"],
+      "includeTools": [
+        "configure",
+        "build",
+        "clean",
+        "analyze-dependencies"
+      ],
+      "description": "CMake build system integration"
+    }
+  }
+}
